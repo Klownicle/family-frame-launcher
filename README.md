@@ -1,0 +1,15 @@
+# Family Frame Launcher
+
+A dark, native Android Home chooser for the Akimart/Frameo pilot. It defaults to Family Frame
+after ten visible seconds and keeps the original Frameo app available as a manual fallback.
+Current release: **0.5.0 / version code 5**. Package: `com.klownicle.framechooser`.
+
+* [Installation, rollback and behavior](docs/installation.md)
+* [Building, signing and maintaining releases](docs/development.md)
+* [Complete hardware/update-protection guide](https://github.com/klownicle/family-frame-setup)
+* [Validation and limits](docs/validation.md)
+
+The chooser is an Android Home application, not a firmware bootloader or recovery environment.
+It requests no Android permissions and does not itself download/install apps or change default Home.
+Frameo network controls depend on existing root and the exact pinned Rethink integration described
+in the setup guide. The red stock Frameo boot splash remains unchanged.
