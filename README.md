@@ -13,3 +13,10 @@ The chooser is an Android Home application, not a firmware bootloader or recover
 It requests no Android permissions and does not itself download/install apps or change default Home.
 Frameo network controls depend on existing root and the exact pinned Rethink integration described
 in the setup guide. The red stock Frameo boot splash remains unchanged.
+
+
+## Screenshots
+
+Actual launcher 0.5.0 on the pilot frame, with auto-start paused.
+
+![Dark launcher with Family Frame and Frameo fallback](docs/images/launcher.png)
