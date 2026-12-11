@@ -8,7 +8,7 @@ final class FirewallPolicy {
     static final String FIREWALL_SIGNER = "1f32d432e81a1dc5c00aafeb0c6636cd7819965d174420e59db9675dff7a88e9";
     static final String ROW_PREFIX = "FRAME_POLICY_V2";
 
-    enum Access { BLOCKED, ALLOWED, UNKNOWN }
+    enum Access { BLOCKED, UNKNOWN }
 
     static final class State {
         final Access access;
@@ -53,8 +53,8 @@ final class FirewallPolicy {
             if (firewall != 5 || (connection != 0 && connection != 3))
                 return State.unknown("Frameo has an unsupported firewall rule. Ask the owner to restore its blocked rule.");
             return connection == 0
-                    ? new State(Access.BLOCKED, "Verified saved rule: Frameo network access is blocked. Frameo remains available to open.")
-                    : new State(Access.ALLOWED, "Verified saved rule: Frameo network access is allowed. It may install its own updates. Access stays allowed until you block it again.");
+                    ? new State(Access.BLOCKED, "Verified saved rule: Frameo network access is blocked. Frameo remains available to open offline.")
+                    : State.unknown("Frameo's blocked rule is not confirmed. Restore its blocked rule in Network controls. The launcher cannot allow internet access.");
         } catch (NumberFormatException e) {
             return State.unknown("The firewall returned an unreadable rule. Open Network controls to check it.");
         }

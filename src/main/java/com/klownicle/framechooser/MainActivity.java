@@ -1,7 +1,6 @@
 package com.klownicle.framechooser;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -69,7 +68,6 @@ public final class MainActivity extends Activity {
     private View familyCard;
     private TextView frameoDescription;
     private TextView networkStatus;
-    private Button networkAction;
     private Button networkRefresh;
     private Button networkSettings;
     private boolean networkBusy;
@@ -77,7 +75,7 @@ public final class MainActivity extends Activity {
     private FirewallController firewall;
     private FirewallPolicy.State networkState = FirewallPolicy.State.unknown("Checking the firewall. Network status is not yet verified.");
     private final ExecutorService networkWorker = Executors.newSingleThreadExecutor();
-    private final Runnable refreshNetwork = () -> { if (resumed) checkNetwork(null); };
+    private final Runnable refreshNetwork = () -> { if (resumed) checkNetwork(); };
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -125,7 +123,7 @@ public final class MainActivity extends Activity {
         checkFrameo();
         renderState();
         startClockIfReady();
-        checkNetwork(null);
+        checkNetwork();
     }
 
     @Override protected void onResume() {
@@ -143,7 +141,7 @@ public final class MainActivity extends Activity {
         checkFrameo();
         renderState();
         startClockIfReady();
-        checkNetwork(null);
+        checkNetwork();
     }
 
     @Override protected void onPause() {
@@ -297,7 +295,7 @@ public final class MainActivity extends Activity {
         familyCard.setEnabled(familyAvailable);
         familyCard.setAlpha(familyAvailable ? 1f : 0.5f);
         String networkLabel = networkState.access == FirewallPolicy.Access.BLOCKED ? "saved network rule: blocked"
-                : networkState.access == FirewallPolicy.Access.ALLOWED ? "saved network rule: allowed · updates possible" : "network status unverified";
+                : "network blocking unverified";
         frameoDescription.setText(frameoAvailable ? "Original app · " + networkLabel : "Original app is unavailable");
         frameoCard.setContentDescription("Frameo. " + (frameoAvailable ? "Tap to open. " + networkLabel + "." : "Unavailable."));
         timerButton.setEnabled(familyAvailable);
@@ -446,16 +444,12 @@ public final class MainActivity extends Activity {
         networkEyebrow.setLetterSpacing(0.12f);
         network.addView(networkEyebrow);
         add(network, text("Frameo network access", 21, INK, true), 12, 0);
-        add(network, text("Opening Frameo does not change its saved network rule.", 15, MUTED, false), 10, 18);
+        add(network, text("Frameo stays offline. Opening it does not enable internet access.", 15, MUTED, false), 10, 18);
         networkStatus = text("Checking the firewall\u2026", 15, MUTED, false);
         networkStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(network, networkStatus, 0, 20);
-        networkAction = actionButton("Allow Frameo network access", false);
-        networkAction.setEnabled(false);
-        networkAction.setOnClickListener(v -> requestNetworkChange());
-        network.addView(networkAction, new LinearLayout.LayoutParams(-1, dp(56)));
         networkRefresh = actionButton("Check again", false);
-        networkRefresh.setOnClickListener(v -> { pauseCountdown(); checkNetwork(null); });
+        networkRefresh.setOnClickListener(v -> { pauseCountdown(); checkNetwork(); });
         LinearLayout.LayoutParams refreshParams = new LinearLayout.LayoutParams(-1, dp(48));
         refreshParams.topMargin = dp(10);
         network.addView(networkRefresh, refreshParams);
@@ -486,46 +480,20 @@ public final class MainActivity extends Activity {
     private void renderNetwork() {
         if (networkStatus == null) return;
         networkStatus.setText(networkState.explanation);
-        networkStatus.setTextColor(networkState.access == FirewallPolicy.Access.ALLOWED ? ERROR : MUTED);
-        networkAction.setText(networkState.access == FirewallPolicy.Access.ALLOWED
-                ? "Block Frameo network access" : "Allow Frameo network access");
-        networkAction.setEnabled(!networkBusy && networkState.verified() && frameoAvailable);
+        networkStatus.setTextColor(MUTED);
         networkRefresh.setEnabled(!networkBusy);
         networkSettings.setEnabled(networkSettingsAvailable);
     }
 
-    private void requestNetworkChange() {
-        if (networkBusy || !networkState.verified() || !frameoAvailable) return;
-        pauseCountdown();
-        handler.removeCallbacks(refreshNetwork);
-        if (networkState.access == FirewallPolicy.Access.ALLOWED) {
-            checkNetwork(Boolean.FALSE);
-            return;
-        }
-        AlertDialog confirmation = new AlertDialog.Builder(this)
-                .setTitle("Allow Frameo network access?")
-                .setMessage("Frameo will be able to connect to its services, download photos, and install its own updates. "
-                        + "This permission stays on after leaving Frameo or restarting the frame, until you choose Block Frameo network access. "
-                        + "It is not limited to this session.")
-                .setNegativeButton("Keep blocked", null)
-                .setPositiveButton("Allow access", (dialog, which) -> checkNetwork(Boolean.TRUE))
-                .create();
-        confirmation.setOnDismissListener(dialog -> {
-            if (resumed && !networkBusy) handler.postDelayed(refreshNetwork, 15000L);
-        });
-        confirmation.show();
-    }
-
-    private void checkNetwork(final Boolean allow) {
+    private void checkNetwork() {
         if (networkBusy || firewall == null || isDestroyed()) return;
         handler.removeCallbacks(refreshNetwork);
         networkBusy = true;
-        networkState = FirewallPolicy.State.unknown(allow == null ? "Checking the firewall. Network status is not yet verified."
-                : "Applying and verifying the firewall rule. Network status is not yet verified.");
+        networkState = FirewallPolicy.State.unknown("Checking the firewall. Network blocking is not yet verified.");
         renderNetwork();
         renderState();
         networkWorker.execute(() -> {
-            final FirewallPolicy.State result = allow == null ? firewall.inspect() : firewall.setAllowed(allow);
+            final FirewallPolicy.State result = firewall.inspect();
             handler.post(() -> {
                 if (isDestroyed()) return;
                 networkBusy = false;

@@ -5,7 +5,6 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
-import android.os.SystemClock;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -15,10 +14,9 @@ import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/** Pinned private Rethink integration. Every method must run away from the UI thread. */
+/** Read-only pinned Rethink inspection. Every method must run away from the UI thread. */
 final class FirewallController {
     private static final String SU = "/system/xbin/su";
-    private static final String RECEIVER = "com.celzero.bravedns/.receiver.NotificationActionReceiver";
     private static final int COMMAND_TIMEOUT_MS = 4500;
     private final Context context;
 
@@ -27,28 +25,6 @@ final class FirewallController {
     FirewallPolicy.State inspect() {
         try { return inspectChecked(); }
         catch (Exception e) { return failure(e); }
-    }
-
-    FirewallPolicy.State setAllowed(boolean allow) {
-        try {
-            // Recheck all assumptions at the moment of mutation, even if the visible state was verified.
-            FirewallPolicy.State before = inspectChecked();
-            if (!before.verified()) return before;
-            int uid = verifiedFrameoUid();
-            if ((before.access == FirewallPolicy.Access.ALLOWED) == allow) return before;
-            run(SU, "0", "/system/bin/am", "broadcast", "--user", "0", "-n", RECEIVER,
-                    "--es", "NOTIFICATION_VALUE", allow ? "NEW_APP_ALLOW" : "NEW_APP_DENY",
-                    "--ei", "NEW_APP_UID", Integer.toString(uid));
-            // An am result or toast is not an acknowledgement. Poll the live WAL-aware rule and guards.
-            long until = SystemClock.elapsedRealtime() + 15000L;
-            for (int attempt = 0; attempt < 5 && SystemClock.elapsedRealtime() < until; attempt++) {
-                FirewallPolicy.State after = inspectChecked();
-                if (!after.verified()) return after;
-                if (after.access == (allow ? FirewallPolicy.Access.ALLOWED : FirewallPolicy.Access.BLOCKED)) return after;
-                Thread.sleep(250L);
-            }
-            return FirewallPolicy.State.unknown("The requested change was not confirmed. Check Frameo's rule in Network controls.");
-        } catch (Exception e) { return failure(e); }
     }
 
     private FirewallPolicy.State inspectChecked() throws Exception {
