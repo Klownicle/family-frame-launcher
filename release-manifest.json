@@ -1,20 +1,19 @@
 {
-  "version": "0.5.0",
-  "versionCode": 5,
-  "sourceMonorepoCommit": "55a87af",
-  "artifact": "Frame-Launcher-0.5.0.apk",
-  "sha256": "7241ab43de971c6c054bf4d883d7b47850bb6d2084da03797b54f40f08b2a300",
+  "version": "0.5.1",
+  "versionCode": 6,
+  "package": "com.klownicle.framechooser",
+  "sourceMonorepoCommit": "50e3372415541def010abf5629f34b4959c4e41c",
+  "artifact": "Frame-Launcher-0.5.1.apk",
+  "sha256": "a93f11afcb209b7cefa2627ade9b451039b0ca3637ee1f35aada655869242397",
   "bytes": 33405,
   "minSdk": 27,
   "targetSdk": 27,
-  "compilePlatform": "android-33",
-  "buildTools": "36.0.0",
   "coreSourcesSha256": {
-    "src/main/AndroidManifest.xml": "04df070a3d802304816a22a53ecf63e73ff604553f344b48416c34264d435f41",
-    "src/main/java/com/klownicle/framechooser/FirewallController.java": "105f7b97d8900d703d4077e207c1793a61c896194d8bb0ec953223451ea6129d",
-    "src/main/java/com/klownicle/framechooser/FirewallPolicy.java": "2ad57f1f266d73663587b68d5081fdf9f63325f2f2af9c34873843a28fca068f",
+    "src/main/AndroidManifest.xml": "53ea1a12188bd62067e960f4826c983217be0d4f928c4837abdcfb4109a51419",
+    "src/main/java/com/klownicle/framechooser/FirewallController.java": "51a6e34f35539dd7e2b6aa5615450620998511f2609e48727caf3302bf015881",
+    "src/main/java/com/klownicle/framechooser/FirewallPolicy.java": "a5fa558ffa947386271c41bb8a9270af07dcb7b3a83e3531a028cd373eb3a327",
     "src/main/java/com/klownicle/framechooser/LaunchReturnState.java": "59599ddca9b882861da3dbb978c1992742cad76034ee4507dfb0927308e823ac",
-    "src/main/java/com/klownicle/framechooser/MainActivity.java": "3fc0dd4faeb1150104b037ac4875a1b5e3717d08ffd1da02dc490e78825ac138",
+    "src/main/java/com/klownicle/framechooser/MainActivity.java": "96017094cc229ca2f0a60f36947640cec5a5944f796e9aa7854ceb5e0e0e8aad",
     "src/main/java/com/klownicle/framechooser/RootPolicyQuery.java": "ebc1a0b525fadbc4dfa230e42a76afc2e55d86b3be07ceb08127216e75cf2531",
     "src/main/res/drawable/ic_frame_outline.xml": "5fa6f2cec5194c7e5ff4df3a8270f3c7614a482797bcc1602c81e77990098f3d",
     "src/main/res/drawable/ic_launcher.xml": "c33df35c3f64b35df5e1462e956f1a2761601c469d388e05ab490dfcd15a1c8b",
@@ -22,6 +21,5 @@
     "src/main/res/values/strings.xml": "2869ea9eec56d4a3f111fe127836e2e5c24e35bb541201e1f9db9ec4e57a76d5",
     "src/main/res/values/styles.xml": "a01cae363c54139d92c890e3de0586cc16bb932fcf01331e109999cc698e2897"
   },
-  "note": "Exact existing pilot artifact. Standalone host-script paths adapted; core sources unchanged.",
   "signerCertificateSha256": "0b2aa328abddd27092f90c22ff3fd752f44b6287b4087f7cb47582b7b8f58520"
 }

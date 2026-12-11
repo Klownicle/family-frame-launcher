@@ -10,7 +10,7 @@
 
 A dark, native Android Home chooser for the Akimart/Frameo pilot. It defaults to Family Frame
 after ten visible seconds and keeps the original Frameo app available as a manual fallback.
-Current release: **0.5.0 / version code 5**. Package: `com.klownicle.framechooser`.
+Current release: **0.5.1 / version code 6**. Package: `com.klownicle.framechooser`.
 
 * [Installation, rollback and behavior](docs/installation.md)
 * [Building, signing and maintaining releases](docs/development.md)
@@ -19,12 +19,17 @@ Current release: **0.5.0 / version code 5**. Package: `com.klownicle.framechoose
 
 The chooser is an Android Home application, not a firmware bootloader or recovery environment.
 It requests no Android permissions and does not itself download/install apps or change default Home.
-Frameo network controls depend on existing root and the exact pinned Rethink integration described
+Read-only Frameo blocking checks depend on existing root and the exact pinned Rethink integration described
 in the setup guide. The red stock Frameo boot splash remains unchanged.
 
 
 ## Screenshots
 
-Actual launcher 0.5.0 on the pilot frame, with auto-start paused.
+Actual launcher 0.5.1 on the pilot frame, with auto-start paused.
 
 ![Dark launcher with Family Frame and Frameo fallback](docs/images/launcher.png)
+
+
+## Frameo stays offline
+
+The Allow/Block network button and all rule-changing commands have been removed. Read-only blocking status, Check again, Network controls and the offline Frameo fallback remain. See [behavior and validation](docs/offline-frameo.md).
