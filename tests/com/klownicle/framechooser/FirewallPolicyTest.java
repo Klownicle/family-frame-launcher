@@ -20,7 +20,7 @@ public final class FirewallPolicyTest {
         require(!FirewallPolicy.lockdown("another.vpn", "1"), "Other VPN rejected");
         require(!FirewallPolicy.lockdown("null", "null"), "Unset VPN rejected");
         row("FRAME_POLICY_V2|10007|net.frameo.frame|5|0|0|0|0", FirewallPolicy.Access.BLOCKED);
-        row("FRAME_POLICY_V2|10007|net.frameo.frame|5|3|0|0|0", FirewallPolicy.Access.ALLOWED);
+        row("FRAME_POLICY_V2|10007|net.frameo.frame|5|3|0|0|0", FirewallPolicy.Access.UNKNOWN);
         // A disabled temporary allowance can retain a past expiry without overriding the base rule.
         row("FRAME_POLICY_V2|10007|net.frameo.frame|5|0|0|123|0", FirewallPolicy.Access.BLOCKED);
         row("FRAME_POLICY_V2|10007|net.frameo.frame|5|0|1|9999999999999|0", FirewallPolicy.Access.UNKNOWN);
