@@ -5,7 +5,7 @@ Frame before choosing this launcher as Home. Keep Frameo installed and enabled.
 
 ```powershell
 $adb = 'C:\DevTools\android-sdk\platform-tools\adb.exe'
-& $adb -s '<FRAME_SERIAL>' install -r '.\Frame-Launcher-0.5.0.apk'
+& $adb -s '<FRAME_SERIAL>' install -r '.\Frame-Launcher-0.5.1.apk'
 & $adb -s '<FRAME_SERIAL>' shell am start -n com.klownicle.framechooser/.MainActivity
 pwsh -File .\scripts\Set-Launcher.ps1 -Serial '<FRAME_SERIAL>' -Launcher Chooser -OpenHome
 ```
@@ -32,14 +32,8 @@ after Family Frame or an installer flow arms a fresh countdown rather than unexp
 the fallback. Returning from a deliberate Frameo selection stays manual. Saved state preserves
 an explicitly paused choice. Reboot tests confirmed the chooser appears then Family Frame opens.
 
-## Frameo network option
+## Frameo offline fallback
 
-Select Frameo with network **blocked** for normal fallback use. Allow is a separate explicit
-administrator action and can enable stock self-updates; it persists across app/reboot until Block.
-The guard checks package UID ownership, pinned Rethink state and always-on lockdown. Unsupported
-state fails closed. It reads policy and requests Rethink-owned root actions instead of writing
-the firewall database. Read the setup guide before altering this integration.
+Frameo remains blocked by the separately configured Rethink policy. The launcher reads its blocked state and provides Check again and Network controls. It has no Allow/Block action and does not change firewall rules. A saved Allow or unsupported rule is reported as unverified blocking, not working internet access. See [details](offline-frameo.md).
 
-Launcher updates currently use USB ADB and the same signing key. The manager's Family Frame
-update protocol does not manage the chooser or Rethink. Neither Home switching nor this app
-can restore a frame whose Android firmware will not boot.
+Launcher updates use USB ADB and the same signing key. The manager's Family Frame update protocol does not manage the chooser or Rethink. Neither Home switching nor this app can restore Android firmware that will not boot.

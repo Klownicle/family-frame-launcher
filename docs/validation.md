@@ -33,3 +33,8 @@ the appliance's security posture. A recent heartbeat cannot prove the panel is p
 
 No latest publication includes raw test logs, live photo fixtures, firmware dumps or runtime credentials.
 Standalone packaging checks are recorded separately in PUBLICATION.md when completed.
+
+
+## Read-only network status0.5.1
+
+Launcher0.5.1/code6: 41 firewall guard assertions and16 launch-return lifecycle assertions passed. No-permissions API27 APK build, alignment and original-signer verification passed. An in-place update on the connected pilot preserved Home, full firewall policy and Family Frame connection configuration. The actual dark launcher showed no Allow button and a verified blocked state; returned to Family Frame. No reboot or power-cut acceptance was repeated for this UI removal.
